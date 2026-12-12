@@ -35,18 +35,19 @@ export default function LoginModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 bg-gray-900 bg-opacity-70 flex items-center justify-center z-[9999]">
-      <div className="bg-white w-full max-w-md p-8 rounded-2xl shadow-2xl relative transform scale-95 opacity-0 animate-scale-in">
+    <div className="login-overlay fixed inset-0 bg-gray-900 bg-opacity-70 grid place-items-center p-3 z-[9999]">
+      <div role="dialog" aria-modal="true" aria-labelledby="login-heading" className="login-panel bg-white w-full max-w-md max-h-full overflow-y-auto p-5 sm:p-8 rounded-2xl shadow-2xl relative transform scale-95 opacity-0 animate-scale-in">
         <button
           type="button"
           onClick={() => setOpen(false)}
+          aria-label="ปิด"
           className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
         >
           <X className="h-6 w-6" />
         </button>
 
         <div className="text-center mb-6">
-          <h2 className="text-3xl font-bold text-indigo-700">ยินดีต้อนรับ</h2>
+          <h2 id="login-heading" className="text-3xl font-bold text-emerald-700">ยินดีต้อนรับ</h2>
           <p className="text-gray-500 mt-1">เข้าสู่ระบบ TCAS69 Portfolio</p>
         </div>
 
@@ -60,7 +61,7 @@ export default function LoginModal({
               </div>
               <select
                 {...register("role")}
-                className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
               >
                 <option value="student">นักเรียน</option>
                 <option value="teacher">อาจารย์</option>
@@ -78,7 +79,7 @@ export default function LoginModal({
               <input
                 type="email"
                 {...register("email")}
-                className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
                 placeholder="you@example.com"
               />
             </div>
@@ -95,7 +96,7 @@ export default function LoginModal({
               <input
                 type={showPassword ? "text" : "password"}
                 {...register("password")}
-                className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
                 placeholder="••••••••"
               />
               <button
@@ -111,10 +112,10 @@ export default function LoginModal({
 
           {/* Buttons */}
           <div className="flex justify-end gap-3">
-            <button type="button" onClick={() => setOpen(false)} className="px-4 py-2 border rounded-lg hover:bg-gray-100 transition">
+            <button type="button" onClick={() => setOpen(false)} className="login-cancel px-4 py-2 border rounded-lg hover:bg-gray-100 transition">
               ยกเลิก
             </button>
-            <button type="submit" className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">
+            <button type="submit" className="login-submit px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition">
               เข้าสู่ระบบ
             </button>
           </div>

@@ -1,63 +1,58 @@
-import { School, CheckCircle2, CalendarDays } from "lucide-react";
+import Link from "next/link";
+import NextImage from "next/image";
+import { ArrowRight, BookOpen, ClipboardCheck, FileText, GraduationCap, Image, Users } from "lucide-react";
+
+const steps = [
+  { title: "กรอกข้อมูลส่วนตัว", description: "ประวัติการศึกษาและช่องทางติดต่อ", icon: FileText },
+  { title: "เพิ่มรูปภาพผลงาน", description: "รวมกิจกรรมและความสามารถที่อยากนำเสนอ", icon: Image },
+  { title: "ตรวจและบันทึก", description: "ตรวจข้อมูลก่อนบันทึกแฟ้มสะสมผลงาน", icon: ClipboardCheck },
+];
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[calc(100vh-120px)] text-center px-4">
-      <div className="bg-white p-10 rounded-3xl shadow-2xl max-w-2xl w-full space-y-8 animate-fade-in-up">
-        {/* Title Section */}
-        <div className="space-y-4">
-          <h1 className="text-5xl font-extrabold text-indigo-700 leading-tight">
-            Thai University Central Admission System
-          </h1>
-          <p className="text-xl text-gray-700">
-            ระบบการคัดเลือกกลางบุคคลเข้าศึกษาในสถาบันอุดมศึกษา
-          </p>
+    <div className="home">
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="hero-kicker"><GraduationCap size={20} aria-hidden="true" /> TCAS69 Portfolio</p>
+          <h1 id="hero-title">แฟ้มสะสมผลงาน<br /><span>เพื่อเข้ามหาวิทยาลัย</span></h1>
+          <p className="hero-description">รวมข้อมูลการเรียน กิจกรรม และผลงานของคุณไว้ในที่เดียว พร้อมให้อาจารย์เปิดดูและตรวจสอบ</p>
+          <div className="hero-actions"><Link href="/student" className="hero-action">เริ่มสร้าง Portfolio <ArrowRight size={19} aria-hidden="true" /></Link><Link href="/teacher" className="hero-secondary">ดูรายชื่อแฟ้ม</Link></div>
         </div>
+        <div className="portfolio-art" aria-hidden="true">
+          <NextImage src="/images/portfolio-hero.webp" alt="" width={1774} height={887} priority className="hero-illustration" />
+        </div>
+      </section>
+      <section className="workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">ขั้นตอนการสร้าง Portfolio</h2>
+          <ol>
+            {steps.map(({ title, description, icon: Icon }) => (
+              <li key={title}>
+                <span className="step-icon"><Icon size={21} aria-hidden="true" /></span>
+                <div><h3>{title}</h3><p>{description}</p></div>
+              </li>
+            ))}
+          </ol>
+      </section>
 
-        {/* Highlighted Info Card */}
-        <div className="bg-indigo-100 p-6 rounded-2xl border-l-4 border-indigo-600 shadow-inner flex items-center space-x-4">
-          <CalendarDays className="h-10 w-10 text-indigo-600" />
-          <div>
-            <p className="text-xl font-bold text-indigo-800">
-              เปิดลงทะเบียน TCAS69
-            </p>
-            <p className="text-2xl font-extrabold text-indigo-900 mt-1">
-              วันที่ 28 ต.ค. 2568
-            </p>
-          </div>
+      <section className="role-section" aria-labelledby="role-title">
+        <h2 id="role-title">พื้นที่ใช้งาน</h2>
+        <div className="role-grid">
+          <Link href="/student" className="role-card">
+            <span className="role-icon"><GraduationCap size={27} aria-hidden="true" /></span>
+            <div><h3>สำหรับนักเรียน</h3><p>กรอกประวัติและเพิ่มรูปภาพผลงาน</p></div>
+            <ArrowRight className="role-arrow" size={21} aria-hidden="true" />
+          </Link>
+          <Link href="/teacher" className="role-card teacher-card">
+            <span className="role-icon"><Users size={25} aria-hidden="true" /></span>
+            <div><h3>สำหรับอาจารย์</h3><p>ดูรายชื่อและตรวจสอบแฟ้มสะสมผลงาน</p></div>
+            <ArrowRight className="role-arrow" size={21} aria-hidden="true" />
+          </Link>
         </div>
-
-        {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-          <div className="flex flex-col items-center p-6 bg-gray-50 rounded-xl border border-gray-200 hover:bg-white transition-all duration-300 transform hover:scale-105 shadow-sm">
-            <School className="h-12 w-12 text-blue-500 mb-3" />
-            <h3 className="text-lg font-bold text-gray-800">
-              ค้นหาคณะและมหาวิทยาลัย
-            </h3>
-            <p className="text-sm text-gray-500 mt-1">
-              สำรวจข้อมูลหลักสูตรที่เปิดรับสมัคร
-            </p>
-          </div>
-          <div className="flex flex-col items-center p-6 bg-gray-50 rounded-xl border border-gray-200 hover:bg-white transition-all duration-300 transform hover:scale-105 shadow-sm">
-            <CheckCircle2 className="h-12 w-12 text-green-500 mb-3" />
-            <h3 className="text-lg font-bold text-gray-800">
-              ตรวจสอบคุณสมบัติ
-            </h3>
-            <p className="text-sm text-gray-500 mt-1">
-              เช็กเกณฑ์คะแนนและคุณสมบัติก่อนสมัคร
-            </p>
-          </div>
-          <div className="flex flex-col items-center p-6 bg-gray-50 rounded-xl border border-gray-200 hover:bg-white transition-all duration-300 transform hover:scale-105 shadow-sm">
-            <CalendarDays className="h-12 w-12 text-red-500 mb-3" />
-            <h3 className="text-lg font-bold text-gray-800">
-              ปฏิทิน TCAS69
-            </h3>
-            <p className="text-sm text-gray-500 mt-1">
-              ไม่พลาดทุกกำหนดการสำคัญ
-            </p>
-          </div>
-        </div>
-      </div>
+      </section>
+      <footer className="site-footer">
+        <span><BookOpen size={17} aria-hidden="true" /> © TCAS69 Portfolio</span>
+        <nav aria-label="ลิงก์ท้ายหน้า"><Link href="/student">นักเรียน</Link><Link href="/teacher">อาจารย์</Link></nav>
+      </footer>
     </div>
   );
 }
